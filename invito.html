@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vuoi uscire con me?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+  }
+  button {
+    font-size: 24px;
+    padding: 15px 30px;
+    margin: 20px;
+    cursor: pointer;
+  }
+  #noBtn {
+    position: relative;
+    transition: top 0.2s, left 0.2s;
+  }
+</style>
+</head>
+<body>
+<h1>Vuoi uscire con me?</h1>
+<button id="yesBtn">Sì</button>
+<button id="noBtn">No</button>
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  yesBtn.addEventListener('click', () => {
+    alert('Fantastico! Non vedo l\'ora!');
+  });
+  noBtn.addEventListener('mouseover', () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    // Posizione casuale ma dentro allo schermo
+    const randX = Math.floor(Math.random() * maxX);
+    const randY = Math.floor(Math.random() * maxY);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = randX + 'px';
+    noBtn.style.top = randY + 'px';
+  });
+</script>
+</body>
+</html>
+Puoi copiare e incollare questo codice in un file con estensione .html e poi aprirlo nel browser per provarlo.
+
+Se vuoi posso aiutarti a personalizzarlo di più o a renderlo più carino!
+
+
+
+
+vorrei creare lo stesso codice con le stesse funzionalità, ma vorrei l'estetica della pagina più abbellita e curata con colori e stili eleganti e vorrei che il pulsante del "no" si spostasse con più fluidità quando ci arriva il mouse sopra
+
+Ecco una versione più curata ed elegante del codice con colori raffinati e uno spostamento fluido del pulsante "No". Ho aggiunto uno stile moderno, colori delicati e ho migliorato l'animazione del pulsante "No" con una transizione più morbida.
+
+html
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vuoi uscire con me?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans&display=swap');
+  body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0 20px;
+  }
+  
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 40px;
+    color: #2c3e50;
+  }
+  
+  button {
+    font-size: 1.8rem;
+    padding: 15px 40px;
+    margin: 0 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(44, 62, 80, 0.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  
+  #yesBtn {
+    background-color: #27ae60;
+    color: white;
+  }
+  #yesBtn:hover {
+    background-color: #2ecc71;
+    box-shadow: 0 12px 20px rgba(46, 204, 113, 0.4);
+    transform: scale(1.05);
+  }
+  
+  #noBtn {
+    background-color: #e74c3c;
+    color: white;
+    position: absolute;
+    transition: left 0.5s ease, top 0.5s ease;
+    user-select: none;
+  }
+  #noBtn:hover {
+    background-color: #ee6c66;
+    box-shadow: 0 12px 20px rgba(238, 108, 102, 0.4);
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+<h1>Vuoi uscire con me?</h1>
+<button id="yesBtn">Sì</button>
+<button id="noBtn">No</button>
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  yesBtn.addEventListener('click', () => {
+    alert('Fantastico! Non vedo l\'ora!');
+  });
+  noBtn.style.left = '50%';  // posizione iniziale al centro
+  noBtn.style.top = '55%';
+  noBtn.addEventListener('mouseenter', () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const padding = 20; // margine dal bordo
+    const maxX = window.innerWidth - btnWidth - padding;
+    const maxY = window.innerHeight - btnHeight - padding;
+    let randX, randY;
+    do {
+      randX = Math.random() * maxX;
+      randY = Math.random() * maxY;
+    } while (checkCloseToCursor(randX, randY));
+    noBtn.style.left = randX + 'px';
+    noBtn.style.top = randY + 'px';
+    function checkCloseToCursor(x, y) {
+      // Evita che il pulsante "no" si sposti troppo vicino al centro/sì (per renderlo più sfidante)
+      const yesRect = yesBtn.getBoundingClientRect();
+      return (x > yesRect.left - btnWidth && x < yesRect.right + btnWidth) &&
+             (y > yesRect.top - btnHeight && y < yesRect.bottom + btnHeight);
+    }
+  });
+</script>
+</body>
+</html>
